@@ -11,3 +11,18 @@ def all_food(request):
     food_serializer_obj = FoodSerializer(food_data, many=True)
     food_json_data = food_serializer_obj.data
     return Response(food_json_data)
+
+@api_view(["POST"])
+def add_food(request):
+    FoodSerializer_obj = FoodSerializer(data=request.data)
+    if FoodSerializer_obj.is_valid():
+        FoodSerializer_obj.save()
+        return Response("food saved")
+    return Response(FoodSerializer_obj.errors)
+
+@api_view(["DELETE"])
+def delete_food(request, id):
+    food_obj = Food.objects.get(id=id)
+    food_obj.delete()
+    return Response("food deleted")
+

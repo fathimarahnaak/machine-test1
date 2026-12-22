@@ -19,4 +19,8 @@ from django.urls import path
 from myapp import views
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("all_food",views.all_food),
+    path("add_food",views.add_food),
+    path("delete_food",views.delete_food),
+
 ]
