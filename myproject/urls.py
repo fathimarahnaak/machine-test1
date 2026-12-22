@@ -19,10 +19,11 @@ from django.urls import path
 from myapp import views
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("all_category",views.all_category),
     path("all_food",views.all_food),
     path("add_food",views.add_food),
     path("delete_food",views.delete_food),
     path("update_food",views.update_food),
     path("single_food/<int:id>/",views.single_food),
-    
+
 ]

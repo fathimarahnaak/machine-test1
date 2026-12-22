@@ -6,6 +6,13 @@ from rest_framework.decorators import api_view
 # Create your views here.
 
 @api_view(["GET"])
+def all_category(request):
+    category_data=Category.objects.all()
+    category_serializer_obj = CategorySerializer(category_data, many=True)
+    category_json_data = category_serializer_obj.data
+    return Response(category_json_data)
+
+@api_view(["GET"])
 def all_food(request):
     food_data = Food.objects.all()
     food_serializer_obj = FoodSerializer(food_data, many=True)
@@ -43,3 +50,4 @@ def single_food(request, id):
     food_serializer_obj = FoodSerializer(food_data, many=False)
     food_json_data = food_serializer_obj.data
     return Response(food_json_data)
+
