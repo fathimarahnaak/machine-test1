@@ -20,6 +20,12 @@ def add_category(request):
         return Response("category saved")
     return Response(CategorySerializer_obj.errors)
 
+@api_view(["DELETE"])
+def delete_category(request, id):
+    category_obj = Category.objects.get(id=id)
+    category_obj.delete()
+    return Response("category deleted")
+
 @api_view(["GET"])
 def all_food(request):
     food_data = Food.objects.all()
